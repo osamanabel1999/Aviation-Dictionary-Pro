@@ -57,8 +57,14 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                 child: custom_widgets.AviationDictionaryPro(
                   width: double.infinity,
                   height: double.infinity,
-                  onTermsClick: () async {},
-                  onPrivacyClick: () async {},
+                  onTermsClick: () async {
+                    await launchURL(
+                        'https://doc-hosting.flycricket.io/aviation-acronyms-pro-terms-of-use/02020120-2790-443c-92bf-0cc8847481b5/terms');
+                  },
+                  onPrivacyClick: () async {
+                    await launchURL(
+                        'https://doc-hosting.flycricket.io/aviation-acronyms-pro-privacy-policy/79afde2d-5b04-4ed9-8d8d-afd881e6b0a4/privacy');
+                  },
                 ),
               ),
             ),
