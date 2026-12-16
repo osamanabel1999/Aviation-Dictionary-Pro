@@ -65,6 +65,9 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                     await launchURL(
                         'https://doc-hosting.flycricket.io/aviation-acronyms-pro-privacy-policy/79afde2d-5b04-4ed9-8d8d-afd881e6b0a4/privacy');
                   },
+                  onContactUsClick: () async {
+                    await launchURL('https://discord.com/invite/3jJkuQeKaz');
+                  },
                 ),
               ),
             ),
