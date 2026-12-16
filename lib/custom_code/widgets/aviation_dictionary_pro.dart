@@ -13,7 +13,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 // =========================================================================
-// AVIATION DICTIONARY PRO — COMPLETE PILOT DATASET (1,241 VERIFIED TERMS)
+// AVIATION DICTIONARY PRO - COMPLETE PILOT DATASET (1,241 VERIFIED TERMS)
 // =========================================================================
 final List<Map<String, String>> aviationData = [
   {
@@ -6243,21 +6243,22 @@ final List<Map<String, String>> aviationData = [
 ];
 
 // =========================================================================
-// NIGHT COCKPIT LUXURY GRADIENT THEME PALETTE
+// AEROSPACE OBSIDIAN & SAPPHIRE TITANIUM PALETTE (ZERO YELLOW/RED/GREEN/PURPLE)
 // =========================================================================
-const Color kBgTop = Color(0xFF101C36);
-const Color kBgMid = Color(0xFF091022);
-const Color kBgBottom = Color(0xFF04070F);
-const Color kSurface = Color(0xFF121D34);
-const Color kSurfaceElevated = Color(0xFF1B2B4B);
-const Color kBorder = Color(0xFF26385E);
-const Color kGold = Color(0xFFF59E0B);
-const Color kGoldLight = Color(0xFFFCD34D);
-const Color kEmerald = Color(0xFF10B981);
-const Color kCoral = Color(0xFFFB7185);
-const Color kViolet = Color(0xFFA78BFA);
-const Color kTextPrimary = Color(0xFFF8FAFC);
-const Color kTextSecondary = Color(0xFF94A3B8);
+const Color kBgTop = Color(0xFF0E1A30);
+const Color kBgMid = Color(0xFF091020);
+const Color kBgBottom = Color(0xFF04070E);
+const Color kSurface = Color(0xFF101B2E);
+const Color kSurfaceElevated = Color(0xFF172640);
+const Color kBorder = Color(0xFF223454);
+
+// Cohesive Aviation Blue & Titanium Silver Spectrum
+const Color kPrimary = Color(0xFF3B82F6); // Aerospace Sapphire Blue
+const Color kPrimaryLight = Color(0xFF60A5FA); // Horizon Sky Blue
+const Color kIceBlue = Color(0xFF93C5FD); // Glacier Ice Blue
+const Color kTitanium = Color(0xFFCBD5E1); // Metallic Titanium Silver
+const Color kTextPrimary = Color(0xFFF8FAFC); // Crisp White
+const Color kTextSecondary = Color(0xFF94A3B8); // Cool Slate
 
 const String kCatAll = 'All Categories';
 const String kCatSystems = 'Aircraft Systems & Avionics';
@@ -6294,6 +6295,9 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
   static const String _kDefaultLifetimePackageId = '\u0024rc_lifetime';
   static const String _kDirectProductId = 'com.aviationdictionaryplus.lifetime';
 
+  // Deep Aerospace Accent for Gradient Depth (Sapphire Spectrum Only)
+  static const Color _kPrimaryDeep = Color(0xFF1D4ED8);
+
   // Persist confirmed purchase across widget rebuilds in session
   static bool _sessionProConfirmed = false;
 
@@ -6314,7 +6318,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
 
   // Floating toast state
   String? _toastMessage;
-  Color _toastAccent = kGold;
+  Color _toastAccent = kPrimaryLight;
   IconData _toastIcon = Icons.info_outline_rounded;
   Timer? _toastTimer;
 
@@ -6693,10 +6697,10 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
     setState(() {
       _toastMessage = message;
       _toastAccent = isSuccess
-          ? kEmerald
+          ? kIceBlue
           : isError
-              ? const Color(0xFFFB7185)
-              : kGold;
+              ? kTitanium
+              : kPrimaryLight;
       _toastIcon = isSuccess
           ? Icons.check_circle_outline_rounded
           : isError
@@ -6774,7 +6778,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                               vertical: 11,
                             ),
                             decoration: BoxDecoration(
-                              color: kSurface.withOpacity(0.96),
+                              color: kSurfaceElevated.withOpacity(0.96),
                               borderRadius: BorderRadius.circular(13),
                               border: Border.all(
                                 color: _toastAccent.withOpacity(0.55),
@@ -6818,7 +6822,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
   }
 
   // =========================================================================
-  // LOCKED GATE SCREEN (IMMEDIATE ACCESS GATE — NO LOGO, NO EXPOSED TERMS)
+  // LOCKED GATE SCREEN (AEROSPACE SAPPHIRE & TITANIUM — NO LOGO, NO TERMS)
   // =========================================================================
   Widget _buildLockedGateScreen() {
     return Scaffold(
@@ -6834,19 +6838,19 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
         ),
         child: Stack(
           children: [
-            // Cockpit Horizon Amber Ambient Glow (Top Right)
+            // Aerospace Sapphire Ambient Glow (Top Right)
             Positioned(
               top: -95,
               right: -65,
               child: IgnorePointer(
                 child: Container(
-                  width: 260,
-                  height: 260,
+                  width: 270,
+                  height: 270,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        kGold.withOpacity(0.18),
+                        kPrimary.withOpacity(0.22),
                         Colors.transparent,
                       ],
                     ),
@@ -6854,7 +6858,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                 ),
               ),
             ),
-            // Radar Emerald Ambient Glow (Bottom Left)
+            // Steel Horizon Ambient Glow (Bottom Left)
             Positioned(
               bottom: 50,
               left: -85,
@@ -6866,11 +6870,19 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        kEmerald.withOpacity(0.11),
+                        kIceBlue.withOpacity(0.10),
                         Colors.transparent,
                       ],
                     ),
                   ),
+                ),
+              ),
+            ),
+            // Subtle Aerospace HUD Grid Lines
+            Positioned.fill(
+              child: IgnorePointer(
+                child: CustomPaint(
+                  painter: _AerospaceHudGridPainter(),
                 ),
               ),
             ),
@@ -6899,7 +6911,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                 children: [
                                   const Spacer(flex: 2),
 
-                                  // Main Locked Card
+                                  // Main Aerospace Locked Card
                                   Container(
                                     padding: const EdgeInsets.fromLTRB(
                                       24,
@@ -6918,12 +6930,12 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                       ),
                                       borderRadius: BorderRadius.circular(24),
                                       border: Border.all(
-                                        color: kGold.withOpacity(0.45),
+                                        color: kPrimary.withOpacity(0.45),
                                         width: 1.3,
                                       ),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: kGold.withOpacity(0.12),
+                                          color: kPrimary.withOpacity(0.16),
                                           blurRadius: 28,
                                           spreadRadius: 1,
                                         ),
@@ -6948,20 +6960,21 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                               borderRadius:
                                                   BorderRadius.circular(17),
                                               border: Border.all(
-                                                color: kGold.withOpacity(0.55),
+                                                color: kPrimaryLight
+                                                    .withOpacity(0.55),
                                                 width: 1.3,
                                               ),
                                               boxShadow: [
                                                 BoxShadow(
-                                                  color:
-                                                      kGold.withOpacity(0.22),
+                                                  color: kPrimary
+                                                      .withOpacity(0.28),
                                                   blurRadius: 16,
                                                 ),
                                               ],
                                             ),
                                             child: const Icon(
                                               Icons.lock_outline_rounded,
-                                              color: kGoldLight,
+                                              color: kPrimaryLight,
                                               size: 27,
                                             ),
                                           ),
@@ -6974,17 +6987,18 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                               vertical: 4,
                                             ),
                                             decoration: BoxDecoration(
-                                              color: kGold.withOpacity(0.14),
+                                              color: kPrimary.withOpacity(0.16),
                                               borderRadius:
                                                   BorderRadius.circular(20),
                                               border: Border.all(
-                                                color: kGold.withOpacity(0.4),
+                                                color: kPrimaryLight
+                                                    .withOpacity(0.42),
                                               ),
                                             ),
                                             child: const Text(
                                               'PRO ACCESS REQUIRED',
                                               style: TextStyle(
-                                                color: kGoldLight,
+                                                color: kIceBlue,
                                                 fontSize: 10.5,
                                                 fontWeight: FontWeight.w800,
                                                 letterSpacing: 1.1,
@@ -7015,7 +7029,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                         ),
                                         const SizedBox(height: 18),
 
-                                        // Highlight Pills
+                                        // Highlight Pills (Sapphire & Titanium Spectrum)
                                         Wrap(
                                           alignment: WrapAlignment.center,
                                           spacing: 8,
@@ -7024,24 +7038,24 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                             _buildGateChip(
                                               Icons.menu_book_rounded,
                                               '${aviationData.length} Terms',
-                                              kGoldLight,
+                                              kPrimaryLight,
                                             ),
                                             _buildGateChip(
                                               Icons.auto_awesome_rounded,
                                               'Flashcards',
-                                              kViolet,
+                                              kIceBlue,
                                             ),
                                             _buildGateChip(
                                               Icons.offline_pin_rounded,
                                               '100% Offline',
-                                              kEmerald,
+                                              kTitanium,
                                             ),
                                           ],
                                         ),
 
                                         const SizedBox(height: 24),
 
-                                        // Unlock Button -> Opens Paywall Screen
+                                        // Primary Sapphire Unlock Button -> Opens Paywall Screen
                                         GestureDetector(
                                           onTap: _openPaywall,
                                           child: Container(
@@ -7050,12 +7064,18 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                               borderRadius:
                                                   BorderRadius.circular(15),
                                               gradient: const LinearGradient(
-                                                colors: [kGoldLight, kGold],
+                                                begin: Alignment.topLeft,
+                                                end: Alignment.bottomRight,
+                                                colors: [
+                                                  kPrimaryLight,
+                                                  kPrimary,
+                                                  _kPrimaryDeep,
+                                                ],
                                               ),
                                               boxShadow: [
                                                 BoxShadow(
-                                                  color:
-                                                      kGold.withOpacity(0.35),
+                                                  color: kPrimary
+                                                      .withOpacity(0.42),
                                                   blurRadius: 16,
                                                   offset: const Offset(0, 6),
                                                 ),
@@ -7067,14 +7087,14 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                               children: [
                                                 Icon(
                                                   Icons.lock_open_rounded,
-                                                  color: Color(0xFF090E1A),
+                                                  color: Colors.white,
                                                   size: 19,
                                                 ),
                                                 SizedBox(width: 8),
                                                 Text(
                                                   'Unlock Now',
                                                   style: TextStyle(
-                                                    color: Color(0xFF090E1A),
+                                                    color: Colors.white,
                                                     fontSize: 15.5,
                                                     fontWeight: FontWeight.w900,
                                                     letterSpacing: 0.3,
@@ -7209,7 +7229,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
   }
 
   // =========================================================================
-  // PAYWALL SCREEN (NIGHT COCKPIT LUXURY THEME + LEGAL & SUPPORT ACTIONS)
+  // PAYWALL SCREEN (AEROSPACE OBSIDIAN & SAPPHIRE TITANIUM PALETTE)
   // =========================================================================
   Widget _buildPaywallScreen() {
     return Scaffold(
@@ -7225,19 +7245,19 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
         ),
         child: Stack(
           children: [
-            // Cockpit Horizon Amber Ambient Glow (Top Right)
+            // Aerospace Sapphire Ambient Glow (Top Right)
             Positioned(
               top: -95,
               right: -65,
               child: IgnorePointer(
                 child: Container(
-                  width: 260,
-                  height: 260,
+                  width: 270,
+                  height: 270,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        kGold.withOpacity(0.20),
+                        kPrimary.withOpacity(0.24),
                         Colors.transparent,
                       ],
                     ),
@@ -7245,7 +7265,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                 ),
               ),
             ),
-            // Radar Emerald Ambient Glow (Bottom Left)
+            // Steel Horizon Ambient Glow (Bottom Left)
             Positioned(
               bottom: 50,
               left: -85,
@@ -7257,11 +7277,19 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        kEmerald.withOpacity(0.11),
+                        kIceBlue.withOpacity(0.11),
                         Colors.transparent,
                       ],
                     ),
                   ),
+                ),
+              ),
+            ),
+            // Subtle Aerospace HUD Grid Lines
+            Positioned.fill(
+              child: IgnorePointer(
+                child: CustomPaint(
+                  painter: _AerospaceHudGridPainter(),
                 ),
               ),
             ),
@@ -7298,17 +7326,18 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                           vertical: 5,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: kGold.withOpacity(0.14),
+                                          color: kPrimary.withOpacity(0.16),
                                           borderRadius:
                                               BorderRadius.circular(20),
                                           border: Border.all(
-                                            color: kGold.withOpacity(0.45),
+                                            color:
+                                                kPrimaryLight.withOpacity(0.45),
                                           ),
                                         ),
                                         child: const Text(
                                           'LIFETIME PRO',
                                           style: TextStyle(
-                                            color: kGoldLight,
+                                            color: kIceBlue,
                                             fontSize: 11,
                                             fontWeight: FontWeight.w800,
                                             letterSpacing: 1.2,
@@ -7350,15 +7379,23 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                       width: 64,
                                       height: 64,
                                       decoration: BoxDecoration(
-                                        color: kSurface,
+                                        gradient: const LinearGradient(
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                          colors: [
+                                            kSurfaceElevated,
+                                            kSurface,
+                                          ],
+                                        ),
                                         borderRadius: BorderRadius.circular(18),
                                         border: Border.all(
-                                          color: kGold.withOpacity(0.55),
+                                          color:
+                                              kPrimaryLight.withOpacity(0.55),
                                           width: 1.5,
                                         ),
                                         boxShadow: [
                                           BoxShadow(
-                                            color: kGold.withOpacity(0.28),
+                                            color: kPrimary.withOpacity(0.32),
                                             blurRadius: 24,
                                             spreadRadius: 1,
                                           ),
@@ -7366,7 +7403,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                       ),
                                       child: const Icon(
                                         Icons.workspace_premium_rounded,
-                                        color: kGoldLight,
+                                        color: kPrimaryLight,
                                         size: 32,
                                       ),
                                     ),
@@ -7407,13 +7444,13 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                         begin: Alignment.topLeft,
                                         end: Alignment.bottomRight,
                                         colors: [
-                                          kSurfaceElevated.withOpacity(0.75),
+                                          kSurfaceElevated.withOpacity(0.78),
                                           kSurface.withOpacity(0.95),
                                         ],
                                       ),
                                       borderRadius: BorderRadius.circular(20),
                                       border: Border.all(
-                                        color: kGold.withOpacity(0.32),
+                                        color: kPrimary.withOpacity(0.35),
                                         width: 1.2,
                                       ),
                                       boxShadow: [
@@ -7472,7 +7509,8 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                           borderRadius:
                                               BorderRadius.circular(16),
                                           border: Border.all(
-                                            color: kGold.withOpacity(0.55),
+                                            color:
+                                                kPrimaryLight.withOpacity(0.55),
                                             width: 1.4,
                                           ),
                                         ),
@@ -7516,7 +7554,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                                   valueColor:
                                                       AlwaysStoppedAnimation<
                                                           Color>(
-                                                    kGoldLight,
+                                                    kPrimaryLight,
                                                   ),
                                                 ),
                                               )
@@ -7524,7 +7562,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                               Text(
                                                 _livePriceString!,
                                                 style: const TextStyle(
-                                                  color: kGoldLight,
+                                                  color: kIceBlue,
                                                   fontSize: 21,
                                                   fontWeight: FontWeight.w900,
                                                 ),
@@ -7533,7 +7571,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                               const Text(
                                                 'Once',
                                                 style: TextStyle(
-                                                  color: kGoldLight,
+                                                  color: kIceBlue,
                                                   fontSize: 14,
                                                   fontWeight: FontWeight.w700,
                                                 ),
@@ -7546,7 +7584,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
 
                                   const SizedBox(height: 14),
 
-                                  // Primary Gold CTA Button
+                                  // Primary Sapphire CTA Button
                                   GestureDetector(
                                     onTap: _isPurchasing
                                         ? null
@@ -7556,16 +7594,24 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(16),
                                         gradient: LinearGradient(
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
                                           colors: _isPurchasing
                                               ? [
-                                                  kGoldLight.withOpacity(0.65),
-                                                  kGold.withOpacity(0.65),
+                                                  kPrimaryLight
+                                                      .withOpacity(0.65),
+                                                  _kPrimaryDeep
+                                                      .withOpacity(0.65),
                                                 ]
-                                              : const [kGoldLight, kGold],
+                                              : const [
+                                                  kPrimaryLight,
+                                                  kPrimary,
+                                                  _kPrimaryDeep,
+                                                ],
                                         ),
                                         boxShadow: [
                                           BoxShadow(
-                                            color: kGold.withOpacity(0.38),
+                                            color: kPrimary.withOpacity(0.42),
                                             blurRadius: 16,
                                             offset: const Offset(0, 6),
                                           ),
@@ -7582,7 +7628,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                                   valueColor:
                                                       AlwaysStoppedAnimation<
                                                           Color>(
-                                                    Color(0xFF090E1A),
+                                                    Colors.white,
                                                   ),
                                                 ),
                                               )
@@ -7591,7 +7637,7 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
                                                     ? 'Unlock Lifetime • $_livePriceString'
                                                     : 'Unlock Lifetime',
                                                 style: const TextStyle(
-                                                  color: Color(0xFF090E1A),
+                                                  color: Colors.white,
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.w900,
                                                   letterSpacing: 0.3,
@@ -7669,13 +7715,13 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
           width: 22,
           height: 22,
           decoration: BoxDecoration(
-            color: kGold.withOpacity(0.16),
+            color: kPrimary.withOpacity(0.18),
             shape: BoxShape.circle,
-            border: Border.all(color: kGold.withOpacity(0.5)),
+            border: Border.all(color: kPrimaryLight.withOpacity(0.55)),
           ),
           child: const Icon(
             Icons.check_rounded,
-            color: kGoldLight,
+            color: kIceBlue,
             size: 13,
           ),
         ),
@@ -7725,13 +7771,34 @@ class _AviationDictionaryProState extends State<AviationDictionaryPro> {
       child: Text(
         '•',
         style: TextStyle(
-          color: kGold.withOpacity(0.45),
+          color: kPrimaryLight.withOpacity(0.45),
           fontSize: 13,
           fontWeight: FontWeight.bold,
         ),
       ),
     );
   }
+}
+
+class _AerospaceHudGridPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint linePaint = Paint()
+      ..color = kPrimaryLight.withOpacity(0.035)
+      ..strokeWidth = 1.0
+      ..style = PaintingStyle.stroke;
+
+    const double step = 44.0;
+    for (double x = 0; x < size.width; x += step) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), linePaint);
+    }
+    for (double y = 0; y < size.height; y += step) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), linePaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _AviationMainShell extends StatefulWidget {
@@ -7831,17 +7898,18 @@ class _AviationMainShellState extends State<_AviationMainShell> {
     super.dispose();
   }
 
+  // Unified Aerospace Blue & Titanium Silver accents (No yellow/red/green/purple)
   Color _getCategoryColor(String category) {
     if (category == kCatSystems) {
-      return kGold;
+      return kPrimary;
     } else if (category == kCatNav) {
-      return kEmerald;
+      return kPrimaryLight;
     } else if (category == kCatPerf) {
-      return kCoral;
+      return kIceBlue;
     } else if (category == kCatOps) {
-      return kViolet;
+      return kTitanium;
     }
-    return kGold;
+    return kPrimaryLight;
   }
 
   IconData _getCategoryIcon(String category) {
@@ -7918,7 +7986,6 @@ class _AviationMainShellState extends State<_AviationMainShell> {
       return matchesCat && matchesLetter && matchesQuery;
     }).toList();
 
-    // Smart relevance ranking when searching so exact acronyms appear at the top
     if (query.isNotEmpty) {
       results.sort((a, b) {
         final pa = _matchPriority(a, query);
@@ -8011,18 +8078,21 @@ class _AviationMainShellState extends State<_AviationMainShell> {
         margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: kBorder),
         ),
         backgroundColor: kSurfaceElevated,
-        duration: const Duration(milliseconds: 1000),
+        duration: const Duration(milliseconds: 900),
         content: Row(
           children: [
-            const Icon(Icons.check_circle_rounded, color: kGoldLight, size: 18),
+            const Icon(Icons.check_circle_rounded,
+                color: kPrimaryLight, size: 17),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 'Copied $acr to clipboard',
                 style: const TextStyle(
                   color: kTextPrimary,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -8044,25 +8114,28 @@ class _AviationMainShellState extends State<_AviationMainShell> {
         margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
+          side: BorderSide(
+            color: wasSaved ? kBorder : kPrimary.withOpacity(0.55),
+          ),
         ),
-        backgroundColor:
-            wasSaved ? const Color(0xFF7F1D1D) : const Color(0xFF065F46),
-        duration: const Duration(milliseconds: 1000),
+        backgroundColor: wasSaved ? kSurface : const Color(0xFF15294A),
+        duration: const Duration(milliseconds: 900),
         content: Row(
           children: [
             Icon(
               wasSaved ? Icons.bookmark_border : Icons.bookmark,
-              color: Colors.white,
-              size: 18,
+              color: wasSaved ? kTextSecondary : kPrimaryLight,
+              size: 17,
             ),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 wasSaved
-                    ? 'Removed $acr from saved'
+                    ? 'Removed $acr from bookmarks'
                     : 'Saved $acr to bookmarks',
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: kTextPrimary,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -8085,10 +8158,10 @@ class _AviationMainShellState extends State<_AviationMainShell> {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFF1A2847), Color(0xFF0A1122)],
+              colors: [Color(0xFF162540), Color(0xFF0A1120)],
             ),
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: kGold.withOpacity(0.45), width: 1.1),
+            border: Border.all(color: kPrimary.withOpacity(0.45), width: 1.1),
           ),
           child: SafeArea(
             top: false,
@@ -8102,13 +8175,15 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [kGoldLight, Color(0xFFD97706)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [kPrimaryLight, Color(0xFF1D4ED8)],
                         ),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Icon(
                         Icons.flight_takeoff_rounded,
-                        color: Color(0xFF090E1A),
+                        color: Colors.white,
                         size: 20,
                       ),
                     ),
@@ -8230,11 +8305,11 @@ class _AviationMainShellState extends State<_AviationMainShell> {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFF1A2948), Color(0xFF0B1224)],
+              colors: [Color(0xFF162540), Color(0xFF0A1120)],
             ),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: catColor.withOpacity(0.55),
+              color: catColor.withOpacity(0.5),
               width: 1.2,
             ),
             boxShadow: [
@@ -8270,9 +8345,9 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: catColor.withOpacity(0.18),
+                        color: catColor.withOpacity(0.16),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: catColor.withOpacity(0.5)),
+                        border: Border.all(color: catColor.withOpacity(0.45)),
                       ),
                       child: Text(
                         acr,
@@ -8354,7 +8429,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                                   ),
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
-                                    color: catColor.withOpacity(0.2),
+                                    color: catColor.withOpacity(0.18),
                                     shape: BoxShape.circle,
                                   ),
                                   child: Text(
@@ -8413,15 +8488,14 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor:
-                              isSaved ? const Color(0xFF1E293B) : kGold,
-                          foregroundColor:
-                              isSaved ? kGoldLight : const Color(0xFF090E1A),
+                              isSaved ? kSurfaceElevated : kPrimary,
+                          foregroundColor: isSaved ? kIceBlue : Colors.white,
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(vertical: 13),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                             side: isSaved
-                                ? BorderSide(color: kGold.withOpacity(0.5))
+                                ? BorderSide(color: kPrimary.withOpacity(0.5))
                                 : BorderSide.none,
                           ),
                         ),
@@ -8460,7 +8534,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
         ),
         child: Stack(
           children: [
-            // Cockpit Horizon Amber Ambient Glow (Top Right)
+            // Aerospace Sapphire Ambient Glow (Top Right)
             Positioned(
               top: -95,
               right: -65,
@@ -8472,7 +8546,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        kGold.withOpacity(0.18),
+                        kPrimary.withOpacity(0.20),
                         Colors.transparent,
                       ],
                     ),
@@ -8480,7 +8554,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                 ),
               ),
             ),
-            // Radar Emerald Ambient Glow (Bottom Left)
+            // Steel Horizon Ambient Glow (Bottom Left)
             Positioned(
               bottom: 50,
               left: -85,
@@ -8492,7 +8566,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        kEmerald.withOpacity(0.11),
+                        kIceBlue.withOpacity(0.10),
                         Colors.transparent,
                       ],
                     ),
@@ -8527,34 +8601,34 @@ class _AviationMainShellState extends State<_AviationMainShell> {
 
   Widget _buildHeader() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
       child: Row(
         children: [
           Container(
-            width: 44,
-            height: 44,
+            width: 38,
+            height: 38,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [kGoldLight, Color(0xFFD97706)],
+                colors: [kPrimaryLight, Color(0xFF1D4ED8)],
               ),
-              borderRadius: BorderRadius.circular(13),
+              borderRadius: BorderRadius.circular(11),
               boxShadow: [
                 BoxShadow(
-                  color: kGold.withOpacity(0.36),
-                  blurRadius: 16,
-                  offset: const Offset(0, 5),
+                  color: kPrimary.withOpacity(0.35),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
             child: const Icon(
               Icons.flight_takeoff_rounded,
-              color: Color(0xFF090E1A),
-              size: 23,
+              color: Colors.white,
+              size: 20,
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 11),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -8565,7 +8639,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                       'Aviation Dictionary',
                       style: TextStyle(
                         color: kTextPrimary,
-                        fontSize: 19,
+                        fontSize: 18,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.2,
                       ),
@@ -8578,15 +8652,15 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                       ),
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [kGoldLight, Color(0xFFD97706)],
+                          colors: [kPrimary, Color(0xFF1D4ED8)],
                         ),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: const Text(
                         'PRO',
                         style: TextStyle(
-                          color: Color(0xFF090E1A),
-                          fontSize: 10,
+                          color: Colors.white,
+                          fontSize: 9.5,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0.8,
                         ),
@@ -8594,14 +8668,14 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 2),
                 Row(
                   children: [
                     Container(
                       width: 6,
                       height: 6,
                       decoration: const BoxDecoration(
-                        color: kEmerald,
+                        color: kPrimaryLight,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -8610,7 +8684,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                       '${aviationData.length} Pilot Terms • Offline Ready',
                       style: const TextStyle(
                         color: kTextSecondary,
-                        fontSize: 11.5,
+                        fontSize: 11,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -8621,19 +8695,19 @@ class _AviationMainShellState extends State<_AviationMainShell> {
           ),
           InkWell(
             onTap: _showAboutSheet,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(11),
             child: Container(
-              width: 40,
-              height: 40,
+              width: 36,
+              height: 36,
               decoration: BoxDecoration(
                 color: kSurface.withOpacity(0.92),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(11),
                 border: Border.all(color: kBorder),
               ),
               child: const Icon(
                 Icons.info_outline_rounded,
                 color: kTextSecondary,
-                size: 20,
+                size: 19,
               ),
             ),
           ),
@@ -8651,8 +8725,9 @@ class _AviationMainShellState extends State<_AviationMainShell> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: Container(
+            height: 44,
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
@@ -8662,32 +8737,36 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                   kSurface.withOpacity(0.95),
                 ],
               ),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: kBorder),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.28),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
+                  color: Colors.black.withOpacity(0.24),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
                 ),
               ],
             ),
             child: TextField(
               controller: _searchController,
-              style: const TextStyle(color: kTextPrimary, fontSize: 15),
+              style: const TextStyle(color: kTextPrimary, fontSize: 14.5),
               decoration: InputDecoration(
                 hintText: 'Search acronym or meaning (e.g. QNH, ECAM, V1)...',
                 hintStyle: TextStyle(
                   color: kTextSecondary.withOpacity(0.75),
-                  fontSize: 13.5,
+                  fontSize: 13,
                 ),
-                prefixIcon: const Icon(Icons.search_rounded, color: kGold),
+                prefixIcon: const Icon(
+                  Icons.search_rounded,
+                  color: kPrimaryLight,
+                  size: 20,
+                ),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
                         icon: const Icon(
                           Icons.close_rounded,
                           color: kTextSecondary,
-                          size: 19,
+                          size: 18,
                         ),
                         onPressed: () {
                           _searchController.clear();
@@ -8697,15 +8776,15 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                     : const SizedBox.shrink(),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 14,
+                  horizontal: 12,
+                  vertical: 11,
                 ),
               ),
             ),
           ),
         ),
         SizedBox(
-          height: 38,
+          height: 33,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -8716,7 +8795,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
               final accent = _getCategoryColor(cat);
 
               return Padding(
-                padding: const EdgeInsets.only(right: 8),
+                padding: const EdgeInsets.only(right: 7),
                 child: GestureDetector(
                   onTap: () {
                     HapticFeedback.selectionClick();
@@ -8728,7 +8807,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                     }
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding: const EdgeInsets.symmetric(horizontal: 11),
                     decoration: BoxDecoration(
                       gradient: selected
                           ? LinearGradient(
@@ -8739,10 +8818,10 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                             )
                           : null,
                       color: selected ? null : kSurface.withOpacity(0.78),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(18),
                       border: Border.all(
                         color: selected ? accent : kBorder,
-                        width: selected ? 1.3 : 1,
+                        width: selected ? 1.2 : 1,
                       ),
                     ),
                     child: Row(
@@ -8750,15 +8829,15 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                       children: [
                         Icon(
                           _getCategoryIcon(cat),
-                          size: 14,
+                          size: 13,
                           color: selected ? accent : kTextSecondary,
                         ),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: 5),
                         Text(
                           _getShortCategory(cat),
                           style: TextStyle(
                             color: selected ? kTextPrimary : kTextSecondary,
-                            fontSize: 12.5,
+                            fontSize: 12,
                             fontWeight:
                                 selected ? FontWeight.w700 : FontWeight.w500,
                           ),
@@ -8771,9 +8850,9 @@ class _AviationMainShellState extends State<_AviationMainShell> {
             },
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 7),
         SizedBox(
-          height: 34,
+          height: 29,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -8783,7 +8862,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
               final selected = _selectedLetter == letter;
 
               return Padding(
-                padding: const EdgeInsets.only(right: 6),
+                padding: const EdgeInsets.only(right: 5),
                 child: GestureDetector(
                   onTap: () {
                     HapticFeedback.selectionClick();
@@ -8797,28 +8876,27 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                   },
                   child: Container(
                     constraints: BoxConstraints(
-                      minWidth: letter == 'ALL' ? 46 : 34,
+                      minWidth: letter == 'ALL' ? 42 : 30,
                     ),
                     alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 7),
                     decoration: BoxDecoration(
                       gradient: selected
                           ? const LinearGradient(
-                              colors: [kGoldLight, kGold],
+                              colors: [kPrimaryLight, kPrimary],
                             )
                           : null,
                       color: selected ? null : kSurface.withOpacity(0.68),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(9),
                       border: Border.all(
-                        color: selected ? kGoldLight : kBorder,
+                        color: selected ? kPrimaryLight : kBorder,
                       ),
                     ),
                     child: Text(
                       letter,
                       style: TextStyle(
-                        color:
-                            selected ? const Color(0xFF090E1A) : kTextSecondary,
-                        fontSize: 12,
+                        color: selected ? Colors.white : kTextSecondary,
+                        fontSize: 11.5,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -8829,25 +8907,25 @@ class _AviationMainShellState extends State<_AviationMainShell> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+          padding: const EdgeInsets.fromLTRB(16, 7, 16, 4),
           child: Row(
             children: [
               Container(
-                width: 7,
-                height: 7,
+                width: 6,
+                height: 6,
                 decoration: const BoxDecoration(
-                  color: kEmerald,
+                  color: kPrimaryLight,
                   shape: BoxShape.circle,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 7),
               Text(
                 'SHOWING ${items.length} OF ${aviationData.length} TERMS',
                 style: const TextStyle(
                   color: kTextSecondary,
-                  fontSize: 11,
+                  fontSize: 10.5,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
+                  letterSpacing: 0.9,
                 ),
               ),
               const Spacer(),
@@ -8867,8 +8945,8 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                       child: const Text(
                         'Reset Filters',
                         style: TextStyle(
-                          color: kGoldLight,
-                          fontSize: 12,
+                          color: kPrimaryLight,
+                          fontSize: 11.5,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -8902,12 +8980,12 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                           Container(
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
-                              color: kGold.withOpacity(0.14),
+                              color: kPrimary.withOpacity(0.16),
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
                               Icons.search_off_rounded,
-                              color: kGoldLight,
+                              color: kPrimaryLight,
                               size: 32,
                             ),
                           ),
@@ -8937,7 +9015,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                 )
               : ListView.builder(
                   controller: _dictScrollController,
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 16),
                   itemCount: items.length,
                   itemBuilder: (BuildContext context, int index) {
                     return _buildTermCard(items[index], false);
@@ -8977,7 +9055,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
             children: [
               const Icon(
                 Icons.auto_awesome_rounded,
-                color: kGoldLight,
+                color: kPrimaryLight,
                 size: 16,
               ),
               const SizedBox(width: 6),
@@ -9001,17 +9079,21 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        kGold.withOpacity(0.22),
+                        kPrimary.withOpacity(0.24),
                         kSurface,
                       ],
                     ),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: kGold.withOpacity(0.45)),
+                    border: Border.all(color: kPrimary.withOpacity(0.45)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: const [
-                      Icon(Icons.shuffle_rounded, color: kGoldLight, size: 14),
+                      Icon(
+                        Icons.shuffle_rounded,
+                        color: kPrimaryLight,
+                        size: 14,
+                      ),
                       SizedBox(width: 5),
                       Text(
                         'Random',
@@ -9085,27 +9167,27 @@ class _AviationMainShellState extends State<_AviationMainShell> {
             },
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: _flashcardRevealed
-                      ? [const Color(0xFF1A2F4A), const Color(0xFF0E1A2E)]
-                      : [const Color(0xFF271F14), const Color(0xFF131D34)],
+                      ? [const Color(0xFF1A3154), const Color(0xFF0E1A2F)]
+                      : [const Color(0xFF14233C), const Color(0xFF0B1324)],
                 ),
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color: _flashcardRevealed
-                      ? kEmerald.withOpacity(0.6)
-                      : kGold.withOpacity(0.5),
-                  width: 1.3,
+                      ? kIceBlue.withOpacity(0.6)
+                      : kPrimary.withOpacity(0.45),
+                  width: 1.2,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.35),
-                    blurRadius: 18,
-                    offset: const Offset(0, 8),
+                    color: Colors.black.withOpacity(0.32),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
                   ),
                 ],
               ),
@@ -9120,7 +9202,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: flashColor.withOpacity(0.18),
+                          color: flashColor.withOpacity(0.16),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -9137,32 +9219,32 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                         onTap: () => _handleToggleSave(flashAcr),
                         child: Icon(
                           flashSaved ? Icons.bookmark : Icons.bookmark_border,
-                          color: flashSaved ? kGoldLight : kTextSecondary,
+                          color: flashSaved ? kPrimaryLight : kTextSecondary,
                           size: 20,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 16),
                   Text(
                     flashAcr,
                     style: const TextStyle(
-                      color: kGoldLight,
-                      fontSize: 30,
+                      color: kTextPrimary,
+                      fontSize: 28,
                       fontWeight: FontWeight.w900,
                       fontFamily: 'monospace',
                       letterSpacing: 1.5,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   Text(
                     _flashcardRevealed
                         ? (flashItem['meaning'] ?? '').replaceAll(' | ', ' • ')
                         : 'Tap card to reveal definition',
                     style: TextStyle(
-                      color: _flashcardRevealed ? kTextPrimary : kTextSecondary,
-                      fontSize: _flashcardRevealed ? 15 : 13.5,
-                      height: 1.45,
+                      color: _flashcardRevealed ? kIceBlue : kTextSecondary,
+                      fontSize: _flashcardRevealed ? 14.5 : 13,
+                      height: 1.4,
                       fontWeight: _flashcardRevealed
                           ? FontWeight.w500
                           : FontWeight.w400,
@@ -9172,7 +9254,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
               ),
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 22),
           const Text(
             'BROWSE BY CATEGORY',
             style: TextStyle(
@@ -9190,7 +9272,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
               crossAxisCount: 2,
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
-              childAspectRatio: 0.96,
+              childAspectRatio: 0.98,
             ),
             itemCount: studyCats.length,
             itemBuilder: (BuildContext context, int index) {
@@ -9207,14 +9289,14 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        color.withOpacity(0.18),
+                        color.withOpacity(0.16),
                         kSurface.withOpacity(0.96),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: color.withOpacity(0.4),
-                      width: 1.15,
+                      color: color.withOpacity(0.38),
+                      width: 1.1,
                     ),
                     boxShadow: [
                       BoxShadow(
@@ -9232,7 +9314,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                           Container(
                             padding: const EdgeInsets.all(9),
                             decoration: BoxDecoration(
-                              color: color.withOpacity(0.2),
+                              color: color.withOpacity(0.18),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Icon(
@@ -9279,7 +9361,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: color.withOpacity(0.15),
+                          color: color.withOpacity(0.14),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -9355,8 +9437,9 @@ class _AviationMainShellState extends State<_AviationMainShell> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: Container(
+            height: 44,
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
@@ -9366,25 +9449,29 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                   kSurface.withOpacity(0.95),
                 ],
               ),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: kBorder),
             ),
             child: TextField(
               controller: _savedSearchController,
-              style: const TextStyle(color: kTextPrimary, fontSize: 15),
+              style: const TextStyle(color: kTextPrimary, fontSize: 14.5),
               decoration: InputDecoration(
                 hintText: 'Search your saved bookmarks...',
                 hintStyle: TextStyle(
                   color: kTextSecondary.withOpacity(0.75),
-                  fontSize: 13.5,
+                  fontSize: 13,
                 ),
-                prefixIcon: const Icon(Icons.bookmark_rounded, color: kGold),
+                prefixIcon: const Icon(
+                  Icons.bookmark_rounded,
+                  color: kPrimaryLight,
+                  size: 19,
+                ),
                 suffixIcon: _savedSearchController.text.isNotEmpty
                     ? IconButton(
                         icon: const Icon(
                           Icons.close_rounded,
                           color: kTextSecondary,
-                          size: 19,
+                          size: 18,
                         ),
                         onPressed: () {
                           _savedSearchController.clear();
@@ -9394,24 +9481,24 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                     : const SizedBox.shrink(),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 14,
+                  horizontal: 12,
+                  vertical: 11,
                 ),
               ),
             ),
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 2, 16, 8),
+          padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
           child: Row(
             children: [
               Text(
                 'SAVED BOOKMARKS (${widget.savedAcronyms.length})',
                 style: const TextStyle(
                   color: kTextSecondary,
-                  fontSize: 11,
+                  fontSize: 10.5,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
+                  letterSpacing: 0.9,
                 ),
               ),
             ],
@@ -9434,7 +9521,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                           ),
                           child: const Icon(
                             Icons.bookmark_border_rounded,
-                            color: kGold,
+                            color: kPrimaryLight,
                             size: 38,
                           ),
                         ),
@@ -9469,7 +9556,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                       ),
                     )
                   : ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                      padding: const EdgeInsets.fromLTRB(16, 2, 16, 16),
                       itemCount: savedItems.length,
                       itemBuilder: (BuildContext context, int index) {
                         return _buildTermCard(savedItems[index], true);
@@ -9480,6 +9567,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
     );
   }
 
+  // COMPACT, HIGH-DENSITY PROFESSIONAL TERM CARD (Shows 7-9 items per screen)
   Widget _buildTermCard(Map<String, String> item, bool isSavedScreen) {
     final acr = item['acronym'] ?? '';
     final meaning = item['meaning'] ?? '';
@@ -9490,114 +9578,119 @@ class _AviationMainShellState extends State<_AviationMainShell> {
     return GestureDetector(
       onTap: () => _showTermDetails(item),
       child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+        margin: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              kSurfaceElevated.withOpacity(0.75),
-              kSurface.withOpacity(0.96),
+              kSurfaceElevated.withOpacity(0.70),
+              kSurface.withOpacity(0.95),
             ],
           ),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: kBorder.withOpacity(0.9)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.2),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(color: kBorder.withOpacity(0.85)),
         ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
-              width: 3.5,
-              height: 46,
-              margin: const EdgeInsets.only(top: 2, right: 12),
+              width: 3,
+              height: 34,
+              margin: const EdgeInsets.only(right: 10),
               decoration: BoxDecoration(
                 color: catColor,
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(3),
               ),
             ),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Row(
                     children: [
                       Flexible(
                         child: Text(
                           acr,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: catColor,
-                            fontSize: 16.5,
+                            fontSize: 15,
                             fontWeight: FontWeight.w800,
                             fontFamily: 'monospace',
-                            letterSpacing: 0.4,
+                            letterSpacing: 0.3,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 7),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 7,
-                          vertical: 2,
+                          horizontal: 6,
+                          vertical: 1.5,
                         ),
                         decoration: BoxDecoration(
-                          color: catColor.withOpacity(0.13),
-                          borderRadius: BorderRadius.circular(6),
+                          color: catColor.withOpacity(0.12),
+                          borderRadius: BorderRadius.circular(5),
                         ),
                         child: Text(
                           _getShortCategory(cat),
                           style: TextStyle(
-                            color: catColor,
-                            fontSize: 9.5,
+                            color: catColor.withOpacity(0.95),
+                            fontSize: 9,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 2),
                   Text(
                     meaning.replaceAll(' | ', ' • '),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Color(0xFFE2E8F0),
-                      fontSize: 13.5,
-                      height: 1.38,
+                      fontSize: 12.5,
+                      height: 1.25,
                     ),
                   ),
                 ],
               ),
             ),
-            Column(
+            const SizedBox(width: 4),
+            Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                IconButton(
-                  visualDensity: VisualDensity.compact,
-                  icon: Icon(
-                    isSavedScreen
-                        ? Icons.delete_outline_rounded
-                        : (isSaved ? Icons.bookmark : Icons.bookmark_border),
-                    size: 21,
-                    color: isSavedScreen
-                        ? const Color(0xFFF87171)
-                        : (isSaved ? kGoldLight : kTextSecondary),
+                GestureDetector(
+                  onTap: () => _copyTerm(item),
+                  behavior: HitTestBehavior.opaque,
+                  child: const Padding(
+                    padding: EdgeInsets.all(6),
+                    child: Icon(
+                      Icons.copy_rounded,
+                      size: 16,
+                      color: kTextSecondary,
+                    ),
                   ),
-                  onPressed: () => _handleToggleSave(acr),
                 ),
-                IconButton(
-                  visualDensity: VisualDensity.compact,
-                  icon: const Icon(
-                    Icons.copy_rounded,
-                    size: 17,
-                    color: kTextSecondary,
+                GestureDetector(
+                  onTap: () => _handleToggleSave(acr),
+                  behavior: HitTestBehavior.opaque,
+                  child: Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: Icon(
+                      isSavedScreen
+                          ? Icons.delete_outline_rounded
+                          : (isSaved ? Icons.bookmark : Icons.bookmark_border),
+                      size: 19,
+                      color: isSavedScreen
+                          ? kTextSecondary
+                          : (isSaved ? kPrimaryLight : kTextSecondary),
+                    ),
                   ),
-                  onPressed: () => _copyTerm(item),
                 ),
               ],
             ),
@@ -9610,7 +9703,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
   Widget _buildBottomNav() {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF080E1C),
+        color: const Color(0xFF070C18),
         border: Border(
           top: BorderSide(color: kBorder.withOpacity(0.85), width: 1),
         ),
@@ -9618,7 +9711,7 @@ class _AviationMainShellState extends State<_AviationMainShell> {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
           child: Row(
             children: [
               _buildNavItem(0, Icons.menu_book_rounded, 'Dictionary', 0),
@@ -9650,19 +9743,19 @@ class _AviationMainShellState extends State<_AviationMainShell> {
         },
         behavior: HitTestBehavior.opaque,
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: 7),
           decoration: BoxDecoration(
             gradient: selected
                 ? LinearGradient(
                     colors: [
-                      kGold.withOpacity(0.2),
-                      kGold.withOpacity(0.08),
+                      kPrimary.withOpacity(0.24),
+                      kPrimary.withOpacity(0.10),
                     ],
                   )
                 : null,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(13),
             border: Border.all(
-              color: selected ? kGold.withOpacity(0.45) : Colors.transparent,
+              color: selected ? kPrimary.withOpacity(0.5) : Colors.transparent,
             ),
           ),
           child: Row(
@@ -9670,14 +9763,14 @@ class _AviationMainShellState extends State<_AviationMainShell> {
             children: [
               Icon(
                 icon,
-                color: selected ? kGoldLight : kTextSecondary,
-                size: 20,
+                color: selected ? kPrimaryLight : kTextSecondary,
+                size: 19,
               ),
               const SizedBox(width: 6),
               Text(
                 label,
                 style: TextStyle(
-                  color: selected ? kGoldLight : kTextSecondary,
+                  color: selected ? kTextPrimary : kTextSecondary,
                   fontSize: 12.5,
                   fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
                 ),
@@ -9691,13 +9784,13 @@ class _AviationMainShellState extends State<_AviationMainShell> {
                           vertical: 1,
                         ),
                         decoration: BoxDecoration(
-                          color: kGold,
+                          color: kPrimary,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
                           '$badge',
                           style: const TextStyle(
-                            color: Color(0xFF090E1A),
+                            color: Colors.white,
                             fontSize: 10,
                             fontWeight: FontWeight.w900,
                           ),
